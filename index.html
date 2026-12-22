@@ -51,9 +51,12 @@
         <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
         <link rel="icon" href="crypto2021.jpg" />
         <style>
-            body {
-                background-color: #ffffe6;
-            }
+            html, body {
+            background-color: #ffffe6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* Prevents the cloud glow from shifting mobile width */
+       }
             img{float:left; padding:5px; filter: contrast(100%);}
             blockquote{
             max-width:550px;
@@ -69,6 +72,7 @@
             font-family: "Times New Roman", Times, serif;
             font-size: 12px;
         }
+
 .content {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
@@ -77,30 +81,62 @@
   background-repeat: no-repeat;
   background-size: cover;
   border: 3px dotted black;
-  padding: 0px;
-  margin: auto;
-  width: 60%;
-  height: auto;
-}
-
-            .content {
-  width: 60%;
-  margin: 0 auto;
-  box-sizing: border-box;
-  border: 3px dotted black;
-}
-
-.mobile-centered-scroll {
-  width: 100% !important;       /* Matches the dotted box exactly */
-  height: 5in;
-  margin: 0 !important;
   padding: 20px;
+  margin: 0 auto;
+  width: 60%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.content blockquote {
+  display: block;            /* Replaces display: table so it can shrink on mobile */
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  margin: 0 auto 12px auto;  /* Centers cleanly inside the dotted box */
+  padding: 0 0 0 5px;
+  box-sizing: border-box;
+  color: #000000;
+  text-align: left;
+  border-left: 10px solid blue;
+  background-color: rgba(255, 255, 255, 0.72);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12px;
+}
+        
+.mobile-centered-scroll {
+  width: 100%;
+  height: 5in;
+  margin: 0;
+  padding: 16px;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
-  background: transparent !important;
-  border: none !important;
+  -webkit-overflow-scrolling: touch;
+  background: transparent;
+  border: none;
 }
+            
+/* Stops the 560px YouTube embed from breaking mobile width */
+.mobile-centered-scroll iframe {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .content {
+    width: 94%;
+    padding: 12px;
+  }
+  .content blockquote {
+    max-width: 100%;
+  }
+  .mobile-centered-scroll {
+    height: 68vh;
+    padding: 12px;
+  }
 
 /* Remove default browser left/right margins on any blockquote inside */
 .mobile-centered-scroll blockquote {
@@ -357,119 +393,14 @@
   <p class="vessel-cloud-text">
     As a sovereign vessel of Jesus, radiating the Light of Christ, may His radiance pour forth in maximum splendor&mdash;leaving nothing behind but Him.
   </p>
-</div>
-
-
-</div>
-
-
-      
-        
+</div>        
             <div class="content" align="center">
             <blockquote>
                 
  <!-- Scrollable Frame -->
-<style>
-  .mobile-centered-scroll {
-    width: min(7in, 92vw);
-    height: 5in;
-    max-height: 75vh;        /* Prevents the box from being taller than a phone screen */
-    margin: 20px auto;       /* Centers horizontally */
-    padding: 20px;
-    box-sizing: border-box;
-    overflow-y: auto;
-    overflow-x: hidden;      /* Stops wide elements inside from shifting the box */
-    -webkit-overflow-scrolling: touch; /* Smooth iOS scrolling */
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-  }
-
-  @media (max-width: 768px) {
-    .mobile-centered-scroll {
-      width: 92%;
-      height: 68vh;          /* Comfortable scroll height on phones */
-      padding: 16px;
-    }
-  }
-</style>
-<div class="mobile-centered-scroll" style="background: transparent !important; max-width: 100%; height: 5in; overflow-y: auto; margin: 0 auto; padding: 20px; box-sizing: border-box; border: none;">
-
+<div class="mobile-centered-scroll">
        <img src="samira2025.jpeg" class="w3-square" alt="samira" style="width:100px">  
-        <!--
-            You have found my site! :) I am originally from Mexico with Spanish ancestry. Currently, I reside in California, USA. I am a practicing Roman Catholic and in addition to my spiritual life and related interest, I am a research scientist and engineer specialized in cryptography. My special interests include 
-                all aspects of cryptology such as, cryptographic proofs, design
-                of symmetric primitives, and cryptanalysis... including differential privacy (I wish I knew about this domain when I considered applied calculus to crytography). 
-                My background is in pure and applied mathematics, physics, and engineering (computer engineering, software engineering) and computer science.
-                I have acquired very strong theoretical and applied experience in cryptography, networking (interestes in network security (L5/3) and routing protocolos), and French &amp; Italian studies.  With a natural love for
-                abstract algebra applications, at the moment I am particularly interested in cryptographic proofs from PIOP, homomorphic encryption, post-quantum cryptography, and quantum cryptography research and development in all domains of implementation
-                (hardware, firmware, and software).
-
-                <br/><br/> 
-                
-            See my r&eacute;sum&eacute; for qualifications, work, and projects. 
-
-                <br/><br/> 
-                
-              /// My institutional background is in engineering, applied mathematics, programming, and
-            French &amp; Italian studies. <br/><br/>
-        ////    I have very strong background in different areas,
-        
-            My experience is in diverse areas including systems programming, advanced data structure design, circuirt design (analog &amp; digital), embedded system design, networking (TCP/IP protocol stack, sockets programming), information security, applied mathematics (e.g., cryptography, qRNG constructions), development work (e.g., web design, web applications using different architectures, such as P2P, client-server), cloud (e.g., IaaS, PaaS, SaaS, BaaS, containers, microservices, k8s), and
-            
-            application-specific system design (cryptographic hardware), simulating, prototyping, and testing, in the hardware, software, and firmware domains and co-designs. For example, accelerating LMS (RFC8554) hashing in hardware, x86 compiler design, and the Montgomery-type reduction-free modular multiplier from my thesis which is a the most costly operation in both modern and PQC schemes as well as the corresponding <a href="https://qiskit.org/textbook/ch-algorithms/shor.html">attack vectors</a>.<br/><br/>
-            
-            I am interested in the Internet across all layers (really enjoy routing algorithms) with my true passion being cryptology.
-
-            In brief, I have a very strong affinity for mathematics, algorithms, and learning languages as well as experience with quantum algorithms and computation. I love finite field arithmetic. 
-            
-            I love to learn new things and share what I learn: you may find my CMPE 209 notes in the above links and step by step DJA explanation.
-
-            My background experience and passion enable me to teach myself anything and accomplish anything I set my mind to. I love to drive alone and enjoy meaningful collaborations. 
-                
-            I have senior engineering experience, academic research collaborations with leading experts in the field of homomorphic encryption from leading R2 research institution Villanova University, 
-            and experience at a leading French engineering school. 
-            
-            This March 2025 I executed my own LLC, Cryptologia
-
-            and accepted a fully funded three year doctoral program in Palaiseau, France approximately one hour from the Paris.
-
-            After demonstrating a capacity that exceeded the thesis directors and strongly defended my proposed thesis on Symmetric-Key-Based Post-Quantum Advanced Cryptography, I decided to 
-                
-            leave the prestigious French institute of Télécom Paris in 2025 to pursue independent research in the USA and instead, allow the opportunity for an honorary PhD.
-
-            <br/><br/> 
-
-            Other activities I enjoy are running, strength training, reading, going out in nature, and karaoke :) 
-                
-            <br/><br/> 
-
-            I have <a href="https://cetinkayakoc.net/news/erdos.html"/>Erdős</a> #3 & <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=62280&target=1563407"/>Einstein</a> #6 :)
-            <br>
-            other interesting numbers:
-            <br>
-            I have 
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=103615&target=1563407"/>Ko&ccedil;</a>,
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=1668504"/>He</a>, 
-
-            <br><br>
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=971261"/>Levent Alp&ouml;ge -- young scientist at Anthropic who solved the Riemann Hypothesis!!!</a> #5 <br>
-                https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=788385"/>Dario Gabriele Amodei -- artificial intelligence (AI) entrepreneur and researcher for Anthropic</a> #6 <br>
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=283772"/>Geoffrey E. Hinto -- Father of AI </a> #6 <br> <br>  
-                
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=682677&target=1563407"/>Mesnager</a>,
-            <a href=“https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=361755&target=1563407"/>Tao</a>, 
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=316495&target=1563407"/>Joux</a>, 
-            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=759412&target=1563407"/>Stehl&eacute;</a>, &
- <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=716796&target=1563407"/>Nascimento</a> #4 <br> 
-
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=602134&target=1563407"/>Mirzakhani</a> & 
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=602357&target=1563407"/>Villani</a> #5 <br> 
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=159675&target=1563407"/>Shannon</a>,
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=229939&target=1563407"/>Perelman</a>,
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1651664&target=1563407"/>Chiesa</a>,
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=83755&target=1563407"/>Heisenberg</a> &
-<a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=82830&target=1563407"/>Hawking</a> #6 ;) <br> 
--->
+     
 <br />       
             你好 (Nǐ hǎo)!! :) I am originally from Mexico with Spanish ancestry. Currently, I reside in California, USA. I am a practicing Roman Catholic. In addition to my spiritual life and related interest, I am a research scientist and engineer specialized in cryptography with a natural love for
             abstract algebra applications. Formal experience in classical and advanced areas such as, modern primitives, post-quantum cryptography, quantum algorithms, homomorphic encryption, and cryptographic proofs. I am interested pretty much in all aspects of cryptology with special interest in cryptographic proofs from PIOP, homomorphic encryption, design
