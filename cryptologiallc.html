@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptologia, LLC — Your #1 Cryptologic Boutique</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Display), Lato (Body), JetBrains Mono (Tech Tokens) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fuchsiahot: '#e11d8f',
+            fuchsiabright: '#ff2aa8',
+            magenta: '#c026d3',
+            cyanglow: '#06b6d4',
+            violetpop: '#7c3aed',
+            coralpop: '#fb7185',
+            cream: '#fff9f5',
+            blush: '#fdf2f8',
+            ink: '#1e1b4b',
+            slateink: '#475569'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Lato"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gentle shimmer sweep across hero card */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .hero-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shimmerSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Rainbow-fuchsia glowing ring around logo badge */
+    .logo-ring {
+      background: conic-gradient(from 0deg, #ff2aa8, #c026d3, #7c3aed, #06b6d4, #fb7185, #ff2aa8);
+      box-shadow: 0 0 24px rgba(255, 42, 168, 0.42), 0 0 42px rgba(6, 182, 212, 0.22);
+    }
+
+    /* Subtle floating pulse for sparkle accents */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .twinkle {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    /* Fullscreen fixed glitter canvas behind content */
+    #glitter-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-fuchsiabright/25 selection:text-ink relative overflow-x-hidden">
+
+  <!-- Animated Sparkling Star / Glitter Canvas -->
+  <canvas id="glitter-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Pastel Gradient Wash -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_12%_15%,rgba(255,42,168,0.11),transparent_38%),radial-gradient(circle_at_88%_18%,rgba(6,182,212,0.12),transparent_40%),radial-gradient(circle_at_50%_88%,rgba(192,38,211,0.10),transparent_42%)]"></div>
+
+  <!-- =========================================================================
+       TOP PERSONAL SITE NAV (samiracolivamadrigal.github.io)
+       ========================================================================= -->
+  <header class="relative z-20 w-full border-b border-fuchsiahot/20 bg-cream/85 backdrop-blur-md sticky top-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <a href="https://samiracolivamadrigal.github.io/" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-fuchsiahot via-violetpop to-cyanglow bg-clip-text text-transparent">
+        Samira Carolina Oliva Madrigal
+      </a>
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slateink">
+        <a href="https://samiracolivamadrigal.github.io/" class="hover:text-fuchsiahot transition-colors py-1">About</a>
+        <span class="text-fuchsiahot/40 select-none">&bull;</span>
+        <a href="https://samiracolivamadrigal.github.io/#resume" class="hover:text-fuchsiahot transition-colors py-1">R&eacute;sum&eacute;</a>
+        <span class="text-fuchsiahot/40 select-none">&bull;</span>
+        <a href="https://github.com/samiracolivamadrigal" target="_blank" rel="noopener noreferrer" class="hover:text-fuchsiahot transition-colors py-1">GitHub</a>
+        <span class="text-fuchsiahot/40 select-none">&bull;</span>
+        <a href="#cryptologia-blog-blurb" class="font-bold text-fuchsiahot border-b-2 border-fuchsiabright py-0.5">Cryptologia, LLC</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN BLOG BLURB CONTAINER
+       ========================================================================= -->
+  <main id="cryptologia-blog-blurb" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      
+      
+      
+      <!-- Origin Story Bubble: How Cryptologia, LLC Was Born -->
+      <section class="mt-8 rounded-3xl border border-pink-200/90 bg-gradient-to-r from-[#fff5fa] via-[#fffafc] to-[#f2fcff] shadow-[0_8px_30px_rgba(225,29,143,0.08)] p-6 sm:p-8 relative overflow-hidden">
+        <!-- Subtle Sparkle Accents -->
+        <span class="pointer-events-none select-none absolute top-4 right-5 text-pink-400 text-sm opacity-80">✦</span>
+        <span class="pointer-events-none select-none absolute bottom-4 right-8 text-cyan-400 text-xs opacity-80">✧</span>
+
+        <div class="flex flex-col-reverse md:flex-row md:items-center gap-6 sm:gap-8 relative z-10">
+          <!-- Left Column: Story Copy -->
+          <div class="flex-1">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold border border-pink-200 bg-gradient-to-r from-pink-100/80 via-fuchsia-50 to-cyan-100/80 text-pink-700 mb-3">
+              <span>✨</span>
+              <span>How as your company born?!</span>
+            </div>
+
+            <!-- Title -->
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#6b1548] tracking-tight mb-3">
+              Why Not !? Cryptologia, LLC !?
+            </h2>
+
+            <!-- Body Copy -->
+            <div class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              <p>
+              <p>
+                <strong class="text-slate-900">Cryptologia, LLC</strong> was born out of an immovable identity, relentless drive, and uncompromising sovereignty to fulfill a higher purpose. My journey with <strong class="text-purple-800">Prof. Dr. &Ccedil;etin Kaya Ko&ccedil;</strong> began in the midst of a brutal series of family crises following my father’s tragic accident. Even then, Prof. Ko&ccedil; collaborated with me on my first publication&mdash;deeply impressed that I carried every piece of the work from concept to completion.
+              </p>
+              
+              <!-- Floating Circular Ringed Portrait Badge (Top-Right of Paragraph 2) -->
+              <div
+                class="mx-auto my-4 md:float-right md:ml-6 md:mb-3 md:mt-1 w-32 h-32 sm:w-40 sm:h-40"
+                style="shape-outside: circle(50%);"
+              >
+                <div class="logo-ring p-[4px] rounded-full w-full h-full flex items-center justify-center shadow-lg">
+                  <div class="w-full h-full rounded-full overflow-hidden bg-white ring-2 ring-white/80">
+                    <img
+                      src="https://samiracolivamadrigal.github.io/gallery/2026.png"
+                      alt="Samira Carolina Oliva Madrigal, Founder &amp; CEO of Cryptologia, LLC"
+                      class="w-full h-full object-cover object-center rounded-full"
+                    />
+                  </div>
+                </div>
+              </div>
+              <p>
+                Over two years of collaborating with him and <strong class="text-slate-900">Villanova University</strong>, we published groundbreaking research that earned me a doctoral thesis opportunity in one of the most sophisticated areas of modern cryptography, <em>&ldquo;Bootstrapping for CKKS-RNS.&rdquo;</em> Shortly after my departure from <strong class="text-slate-900">Marvell</strong>&mdash;where I led Post-Quantum Cryptography, earned numerous awards, and was selected for Marvell’s corporate branding&mdash;I accepted an offer at <strong class="text-slate-900">T&eacute;l&eacute;com Paris (IPP)</strong>, drawn both by a long-held desire to live abroad and by Paris’s standing as a world-renowned epicenter of cryptology for expanding European partnerships.
+              </p>
+              <p>
+              Surviving a lifelong battle with jealous sabotage—simply for walking in faith and godliness, carrying natural radiance, vitality, and beauty, and possessing exceptional intellectual capacity, even becoming a target to thesis directors the moment they saw massive discipline and potential. Having witnessed firsthand the dark side that can exist inside leading institutions and having
+                    obtained effortless frontier research results independently and
+                    a successful doctoral thesis defense on <em>&ldquo;Symmetric-Key-Based Post-Quantum Secure Advanced Cryptography,&rdquo;</em> I decided to return home to expand my own cryptology lab alongside <strong class="text-purple-800">Prof. Ko&ccedil;</strong> and close friends who share not only a deep-rooted devotion to theoretical and applied cryptology, but&mdash;just as importantly&mdash;<strong class="text-pink-700">unwavering moral values, an unparalleled work ethic, and genuine joy in celebrating one another’s success.</strong> Together, we are seizing this once-in-a-lifetime moment in the AI boom to drive massive expansion with our business partners!!
+              </p>
+              <p>
+                Drawing from my background in Spanish and Italian, the name <strong class="text-slate-900">Cryptologia</strong> came to mind&mdash;meaning everything that concerns cryptology, the art of building and breaking the methods that secure information, especially digital information. There is no one better to build a company with than your best friends; many of my collaborators became my closest friends, and this company is dedicated to God and the Blessed Virgin as a love gift for the talents He gave me. I intend for it to stand as a hallmark of the dual reflection of God and authenticity&mdash;surpassing mere human brilliance and anchored in divine wisdom.
+              </p>
+
+
+         
+    <!-- =======================================================================
+         1. HERO HEADER CARD WITH SHIMMER & RAINBOW-FUCHSIA LOGO BADGE
+         ======================================================================= -->
+    <section class="hero-shimmer relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-blush to-cyan-50/70 border-2 border-fuchsiahot/25 shadow-xl shadow-fuchsiahot/10 p-6 sm:p-10">
+      <!-- Decorative Corner Sparkles -->
+      <span class="twinkle absolute top-5 right-6 text-fuchsiabright text-xl select-none" aria-hidden="true">&#10022;</span>
+      <span class="twinkle absolute bottom-6 right-12 text-cyanglow text-base select-none" style="animation-delay: 1.2s;" aria-hidden="true">&#10023;</span>
+
+      <div class="flex flex-col md:flex-row md:items-center gap-6 sm:gap-8 relative z-10">
+          <!-- Glowing Circular Ringed Logo Badge -->
+          <div class="shrink-0 mx-auto md:mx-0">
+            <div class="logo-ring p-[4px] rounded-full w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center shadow-lg">
+              <div class="w-full h-full rounded-full overflow-hidden bg-white ring-2 ring-white/80">
+                  <img
+                    src="logo.png"
+                    alt="Cryptologia, LLC Logo"
+                    class="w-full h-full object-cover object-center rounded-full"
+                  />
+
+              </div>
+            </div>
+          </div>
+        <!-- Hero Copy & Badges -->
+        <div class="flex-1 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-gradient-to-r from-fuchsiahot/15 via-magenta/15 to-cyanglow/15 text-fuchsiahot border border-fuchsiahot/30 mb-3">
+            <span>&#10024;</span>
+            <span>Cryptologia, LLC &middot; Silicon Valley Headquarters</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight bg-gradient-to-r from-ink via-fuchsiahot to-violetpop bg-clip-text text-transparent">
+              Cryptologia, LLC
+          </h1>
+
+          <p class="mt-3 text-sm sm:text-base text-slateink leading-relaxed max-w-3xl">
+            Your <strong class="text-ink">#1 Cryptologic Boutique</strong> &mdash; bridging state-of-the-art scientific research from theory and innovation directly into production ready implementations spanning all domains (firmware to ASIC design), backing HSM modernization and replacement (where suitable by MPC), and custom silicon. <br /> Co-led by
+            <strong class="text-fuchsiahot">Samira Carolina Oliva Madrigal (CEO)</strong> and
+            <strong class="text-violetpop">Prof. Dr. &Ccedil;etin Kaya Ko&ccedil; (CTO)</strong>.
+          </p>
+
+          <!-- Credential Badges -->
+          <div class="flex flex-wrap justify-center md:justify-start items-center gap-2 mt-5">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-fuchsiahot text-white shadow-sm">WOSB</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-violetpop/10 text-violetpop border border-violetpop/30">SAM.gov UEI: EYLMARKJR3W1</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyanglow/15 text-cyan-800 border border-cyanglow/40">Post-Quantum Cryptography &middot; Verifiable AI &middot; FHE &middot; ZKP &middot; Quantum Cryptography </span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-coralpop/15 text-rose-800 border border-coralpop/40">CHES / WAIFI / PROOFS Lineage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. CENTERPIECE: OVAL-BUBBLE ECOSYSTEM SVG (FLUID CURVES, NO ARROWS)
+         ======================================================================= -->
+    <section class="rounded-3xl bg-white/90 border-2 border-cyanglow/30 shadow-lg shadow-cyanglow/10 p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+        <div>
+          <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-cyanglow">Ecosystem Blueprint</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink mt-0.5">
+            Cryptography Is Everywhere ...
+          </h2>
+        </div>
+        <span class="text-xs font-mono text-slateink bg-blush border border-fuchsiahot/20 px-3 py-1 rounded-full self-start sm:self-auto">
+        Secure and harden your digital information.
+        </span>
+      </div>
+
+      <!-- Crisp Responsive SVG Recreation of Slide 5 -->
+      <div class="w-full overflow-hidden rounded-2xl bg-gradient-to-b from-cyan-50/50 via-white to-blush/50 border border-fuchsiahot/15 p-2 sm:p-4">
+        <svg viewBox="0 0 1120 540" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cryptologia, LLC Ecosystem: Connecting Cryptography to Every Sector">
+          <defs>
+            <linearGradient id="coreOvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#bae6fd" />
+              <stop offset="55%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#fce7f3" />
+            </linearGradient>
+            <linearGradient id="allianceOvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe" />
+              <stop offset="100%" stop-color="#f3e8ff" />
+            </linearGradient>
+            <linearGradient id="sectorOvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#fdf2f8" />
+            </linearGradient>
+            <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e11d8f" />
+              <stop offset="50%" stop-color="#7c3aed" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+
+          <!-- FLUID CURVED INTERCONNECTS (NO ARROWS) -->
+          <!-- Vertical graceful figure-8 dual-arcs -->
+          <path d="M546 196 C535 162, 575 144, 570 112" fill="none" stroke="url(#curveGrad)" stroke-width="2.4" opacity="0.85" />
+          <path d="M574 196 C585 162, 545 144, 550 112" fill="none" stroke="url(#curveGrad)" stroke-width="2.4" opacity="0.85" />
+
+          <path d="M546 344 C535 378, 575 396, 570 428" fill="none" stroke="url(#curveGrad)" stroke-width="2.4" opacity="0.85" />
+          <path d="M574 344 C585 378, 545 396, 550 428" fill="none" stroke="url(#curveGrad)" stroke-width="2.4" opacity="0.85" />
+
+          <!-- Left S-curves from Center Hub -->
+          <path d="M442 222 C375 190, 365 120, 305 120" fill="none" stroke="#e11d8f" stroke-width="2.4" opacity="0.8" />
+          <path d="M402 270 C365 268, 345 272, 305 270" fill="none" stroke="#c026d3" stroke-width="2.4" opacity="0.8" />
+          <path d="M442 318 C375 350, 365 420, 305 420" fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0.8" />
+
+          <!-- Right S-curves from Center Hub -->
+          <path d="M678 222 C745 190, 755 120, 815 120" fill="none" stroke="#06b6d4" stroke-width="2.4" opacity="0.8" />
+          <path d="M718 270 C755 268, 775 272, 815 270" fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0.8" />
+          <path d="M678 318 C745 350, 755 420, 815 420" fill="none" stroke="#fb7185" stroke-width="2.4" opacity="0.8" />
+
+          <!-- Subtle Outer Cross-Links -->
+          <path d="M425 75 C365 72, 330 62, 275 82" fill="none" stroke="#c026d3" stroke-width="1.6" opacity="0.4" />
+          <path d="M695 75 C755 72, 790 62, 845 82" fill="none" stroke="#06b6d4" stroke-width="1.6" opacity="0.4" />
+          <path d="M415 465 C355 468, 325 478, 275 458" fill="none" stroke="#7c3aed" stroke-width="1.6" opacity="0.4" />
+          <path d="M705 465 C765 468, 795 478, 845 458" fill="none" stroke="#fb7185" stroke-width="1.6" opacity="0.4" />
+
+          <!-- TOP ALLIANCE OVAL -->
+          <ellipse cx="560" cy="75" rx="145" ry="38" fill="url(#allianceOvalGrad)" stroke="#7c3aed" stroke-width="2.4" />
+          <text x="560" y="69" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" font-weight="800" fill="#1e1b4b">Koç Lab &amp; CryptoCode</text>
+          <text x="560" y="90" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">CHES / WAIFI / PROOFS Lineage</text>
+
+          <!-- BOTTOM ALLIANCE OVAL -->
+          <ellipse cx="560" cy="465" rx="158" ry="38" fill="url(#allianceOvalGrad)" stroke="#06b6d4" stroke-width="2.4" />
+          <text x="560" y="459" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" font-weight="800" fill="#1e1b4b">Global Crypto Network</text>
+          <text x="560" y="480" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">USA &middot; Europe &middot; Middle East &middot; Latin America</text>
+
+          <!-- CENTER CORE HUB OVAL -->
+          <ellipse cx="560" cy="270" rx="200" ry="76" fill="url(#coreOvalGrad)" stroke="#e11d8f" stroke-width="3.4" />
+          
+          <text x="560" y="235" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1e1b4b">Advacned R&D &middot; Design & Debugging LLMs </text>
+          
+          <text x="560" y="263" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-weight="700" fill="#1e1b4b">Cryptologia, LLC</text>
+
+          <text x="560" y="292" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1e1b4b">PQC &middot; FHE &middot; ZKP &middot; Verifiable AI &middot; Quantum</text>
+          
+          <text x="560" y="320" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#1e1b4b">Agentic workflows</text>
+
+
+          <!-- LEFT SECTOR OVALS -->
+          <ellipse cx="180" cy="120" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#e11d8f" stroke-width="2.2" />
+          <text x="180" y="106" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Financial Industry</text>
+          <text x="180" y="125" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Commercial Banks, HSMs,</text>
+          <text x="180" y="141" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">EFT/FAST, Custody &amp; AML</text>
+
+          <ellipse cx="180" cy="270" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#c026d3" stroke-width="2.2" />
+          <text x="180" y="256" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Federal Contractors</text>
+          <text x="180" y="275" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">DoD, Defense Primes,</text>
+          <text x="180" y="291" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">EO 14412, NSM-10 &amp; FIPS 140-3</text>
+
+          <ellipse cx="180" cy="420" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#7c3aed" stroke-width="2.2" />
+          <text x="180" y="406" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Academia &amp; Research</text>
+          <text x="180" y="425" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Universities, STTR/SBIR,</text>
+          <text x="180" y="441" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">SRAs &amp; Co-Publishing</text>
+
+          <!-- RIGHT SECTOR OVALS -->
+          <ellipse cx="940" cy="120" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#06b6d4" stroke-width="2.2" />
+          <text x="940" y="106" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Technology &amp; Silicon</text>
+          <text x="940" y="125" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">AI, Cloud, Semiconductors,</text>
+          <text x="940" y="141" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Network Fabrics, RTL, Web3</text>
+
+          <ellipse cx="940" cy="270" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#7c3aed" stroke-width="2.2" />
+          <text x="940" y="256" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Point-of-Sale &amp; Retail</text>
+          <text x="940" y="275" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Fashion Houses, Convenience</text>
+          <text x="940" y="291" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Stores, POS Rails &amp; EU DPP</text>
+
+          <ellipse cx="940" cy="420" rx="126" ry="48" fill="url(#sectorOvalGrad)" stroke="#fb7185" stroke-width="2.2" />
+          <text x="940" y="406" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="800" fill="#1e1b4b">Civic &amp; Non-Profits</text>
+          <text x="940" y="425" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">Whistleblower Vaults,</text>
+          <text x="940" y="441" text-anchor="middle" font-family="Lato, sans-serif" font-size="11.5" fill="#475569">ZK-Civic &amp; Public Good</text>
+        </svg>
+        
+        Located in the heart of Silicon Valley, surrounded by emerging tech, and within close radar of the AI epicenter--San Francisco, CA.
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. CORE ABILITIES: FULL-SPECTRUM MASTERY
+         ======================================================================= -->
+    <section class="space-y-6">
+      <div>
+        <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-fuchsiahot"> Core Capabilities for &middot; CURRENT URGENT SERVICES </span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink mt-0.5">
+            Post-Quantum Cryptography & Verifiable AI &middot; <br/>
+            Full-Spectrum Mastery: State-of-The-Art Theory to Production
+        </h2>
+        <p class="text-sm sm:text-base text-slateink mt-1">
+          Turning academic papers and NIST PQC specifications into highly optimized constant-time prototypes, digital custody security, and custom silicon.
+        </p>
+      </div>
+
+      <!-- 3 Vibrant Top-Accented Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <article class="rounded-2xl bg-white/95 border border-fuchsiahot/20 border-t-4 border-t-fuchsiahot shadow-md shadow-fuchsiahot/5 p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-fuchsiahot/10 text-fuchsiahot">01</span>
+            <span class="text-xs font-mono text-slateink">Foundations</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">Classical &amp; Core Systems</h3>
+          <ul class="space-y-2.5 text-sm text-slateink list-disc list-inside leading-relaxed flex-1">
+            <li>Finite-field arithmetic, Montgomery &amp; reduction-free multipliers.</li>
+            <li>AES, SHA-2/3, RSA, ECC, PKI (X.509), TLS, &amp; IPsec architecture and audits.</li>
+            <li>Full-vertical <strong class="text-ink">constant-time Rust, C/C++, x86/ARM assembly</strong> &amp; side-channel hardening.</li>
+          </ul>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="rounded-2xl bg-white/95 border border-cyanglow/25 border-t-4 border-t-cyanglow shadow-md shadow-cyanglow/5 p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyanglow/15 text-cyan-800">02</span>
+            <span class="text-xs font-mono text-slateink">Production &amp; HW</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">PQC, Digital Assets &amp; Silicon</h3>
+          <ul class="space-y-2.5 text-sm text-slateink list-disc list-inside leading-relaxed flex-1">
+            <li>Custom <strong class="text-ink">ML-KEM, ML-DSA, SLH-DSA, &amp; Falcon</strong> builds; <code class="font-mono text-xs text-fuchsiahot">liboqs</code>, PQShield, &amp; OpenSSL 3 benchmarks.</li>
+            <li>Banking custody, wallet security, hybrid TLS 1.3, HSM modernization, &amp; FIPS 140-3.</li>
+            <li>Custom FPGA/ASIC RTL cores &amp; NTT accelerators (<strong class="text-ink">SMALL</strong>, <strong class="text-ink">RF-FIKO</strong>).</li>
+          </ul>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="rounded-2xl bg-white/95 border border-violetpop/25 border-t-4 border-t-violetpop shadow-md shadow-violetpop/5 p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-violetpop/15 text-violetpop">03</span>
+            <span class="text-xs font-mono text-slateink">Frontier</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-ink mb-3">FHE, Quantum, AI &amp; Emerging</h3>
+          <ul class="space-y-2.5 text-sm text-slateink list-disc list-inside leading-relaxed flex-1">
+            <li><strong class="text-ink">CKKS-RNS bootstrapping</strong>, ZKPs (zk-SNARKs, PIOP), MPC-in-the-Head, ring signatures, &amp; differential privacy.</li>
+            <li>Shor/Grover threat modeling, qRNGs, &amp; quantum-safe protocols.</li>
+            <li><strong class="text-ink">Verifiable LLMs</strong>, confidential AI inference, &amp; formally verified agentic workflows.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Colorful Bottom-Line Ribbon -->
+      <div class="rounded-2xl bg-gradient-to-r from-fuchsiahot via-magenta to-violetpop p-[2px] shadow-md">
+        <div class="rounded-[14px] bg-gradient-to-r from-blush via-white to-cyan-50 px-5 py-3.5 text-sm sm:text-base text-ink font-medium text-center">
+          <span class="font-bold text-fuchsiahot">&#10024; Bottom Line:</span>
+          Whether migrating a bank&rsquo;s HSMs &amp; digital custody platforms, shipping custom PQC libraries/silicon, or verifying frontier AI &mdash; 
+          
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink mt-0.5">
+          we own the full vertical.
+          </h2>
+          
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. NOTABLE BRIEFINGS INTERACTIVE SECTION (SLIDES 11, 12, 15 + SHOW ALL)
+         ======================================================================= -->
+    <section class="rounded-3xl bg-white/90 border-2 border-violetpop/25 shadow-lg shadow-violetpop/10 p-5 sm:p-8">
+      <div class="mb-6">
+        <span class="inline-block text-xs font-mono font-bold uppercase tracking-widest text-magenta">Notable Briefings &middot; PQC Highlights</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink mt-0.5">
+          Why Now &amp; Empirical Proof
+        </h2>
+      </div>
+
+      <!-- 4-Button Pill Tab Bar -->
+      <div role="tablist" aria-label="Notable Briefings" class="flex flex-wrap gap-2.5 mb-7">
+        <button
+          id="btn-s11"
+          role="tab"
+          aria-selected="true"
+          onclick="selectBriefing('s11')"
+          class="briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-fuchsiahot to-magenta text-white shadow-md shadow-fuchsiahot/25"
+        >
+          Slide 11: Quantum Threat
+        </button>
+        <button
+          id="btn-s12"
+          role="tab"
+          aria-selected="false"
+          onclick="selectBriefing('s12')"
+          class="briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-blush text-ink border border-fuchsiahot/25 hover:border-fuchsiahot"
+        >
+          Slide 12: AI + Quantum Convergence
+        </button>
+        <button
+          id="btn-s15"
+          role="tab"
+          aria-selected="false"
+          onclick="selectBriefing('s15')"
+          class="briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-blush text-ink border border-fuchsiahot/25 hover:border-fuchsiahot"
+        >
+          Slide 15: CROM Verification Engine
+        </button>
+        <button
+          id="btn-all"
+          role="tab"
+          aria-selected="false"
+          onclick="selectBriefing('all')"
+          class="briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-cyan-50 text-cyan-900 border border-cyanglow/40 hover:border-cyanglow"
+        >
+          &#10024; Show All 3
+        </button>
+      </div>
+
+      <!-- Panels Wrapper -->
+      <div class="space-y-8">
+
+        <!-- SLIDE 11 PANEL -->
+        <div id="panel-s11" class="briefing-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Slide-Styled Visual Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-rose-50 via-blush to-white border-2 border-coralpop/40 p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono font-bold text-fuchsiahot uppercase">Drastic Qubit Collapse</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-600 text-white">20&times; Drop</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-4">Breaking RSA-2048 Estimates</h3>
+
+              <!-- Visual Bar / Metric Cards -->
+              <div class="space-y-3">
+                <div class="rounded-xl bg-white/90 border border-fuchsiahot/15 p-3">
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-slateink">2012 Estimate</span>
+                    <span class="font-bold text-ink">~1 Billion Qubits</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden">
+                    <div class="h-full w-full bg-gradient-to-r from-violetpop to-magenta rounded-full"></div>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/90 border border-fuchsiahot/15 p-3">
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="text-slateink">2019 (Gidney &amp; Eker&aring;)</span>
+                    <span class="font-bold text-ink">~20 Million Qubits</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden">
+                    <div class="h-full w-2/5 bg-gradient-to-r from-magenta to-fuchsiahot rounded-full"></div>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-rose-50 border-2 border-rose-400 p-3">
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span class="font-bold text-rose-700">2025&ndash;2026 (Gidney)</span>
+                    <span class="font-bold text-rose-700">&lt; 1 Million Qubits</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-rose-200 overflow-hidden">
+                    <div class="h-full w-[12%] bg-rose-600 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs font-mono text-rose-800 bg-rose-100/70 rounded-xl px-3 py-2">
+              HNDL Active: Financial ledgers &amp; SWIFT/EFT traffic captured today are already exposed.
+            </p>
+          </div>
+
+          <!-- Key Takeaways -->
+          <div class="lg:col-span-7 rounded-2xl bg-cream/70 border border-fuchsiahot/20 p-5 sm:p-6 flex flex-col justify-center">
+            <h4 class="font-serif text-2xl font-bold text-ink mb-3">2025&ndash;2026 Real Quantum Hardware Pace</h4>
+            <ul class="space-y-3 text-sm text-slateink leading-relaxed">
+              <li class="flex gap-2.5">
+                <span class="text-fuchsiahot font-bold">&#9670;</span>
+                <span><strong class="text-ink">Google Willow:</strong> 105-qubit chip demonstrating exponential error suppression below threshold (distance-7 surface code), proving quantum error correction scales in practice.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-magenta font-bold">&#9670;</span>
+                <span><strong class="text-ink">Quantinuum Helios &amp; Helix:</strong> 98 trapped-ion qubits (99.92% fidelity) and <strong class="text-ink">48 error-corrected logical qubits</strong>, targeting fault-tolerant Apollo (2029) &amp; Lumos (&gt;1M qubits).</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-cyanglow font-bold">&#9670;</span>
+                <span><strong class="text-ink">IBM Quantum 2029 Roadmap:</strong> Heron R2, Nighthawk, &amp; Kookaburra modular architectures systematically remove error-correction overhead and monolithic chip bottlenecks by 2029.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-coralpop font-bold">&#9670;</span>
+                <span><strong class="text-ink">Harvest Now, Decrypt Later (HNDL):</strong> Enterprise and banking PQC migration windows directly collide with accelerated fault-tolerant hardware timelines.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SLIDE 12 PANEL -->
+        <div id="panel-s12" class="briefing-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Slide-Styled Visual Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-violet-50 via-fuchsia-50 to-white border-2 border-violetpop/35 p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono font-bold text-violetpop uppercase">Slide 12 &middot; Dec 2026 Alerts</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-violetpop text-white">Machine Speed</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-ink mb-4">AI + Quantum Convergence</h3>
+
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="rounded-xl bg-white border border-violetpop/20 p-3 text-center">
+                  <div class="font-mono text-2xl font-bold text-fuchsiahot">532</div>
+                  <div class="text-[11px] text-slateink mt-0.5">Servers breached across 56 countries</div>
+                </div>
+                <div class="rounded-xl bg-white border border-violetpop/20 p-3 text-center">
+                  <div class="font-mono text-2xl font-bold text-violetpop">80+</div>
+                  <div class="text-[11px] text-slateink mt-0.5">US state portals disrupted (Dec 2026)</div>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-violetpop/10 border border-violetpop/25 p-3 text-xs text-ink">
+              <strong class="text-violetpop">Cryptography IS Mathematics:</strong> Manual cryptographic coding and hand-written RTL are no longer economical &mdash; AI-accelerated, formally verified co-design is required.
+            </div>
+          </div>
+
+          <!-- Key Takeaways -->
+          <div class="lg:col-span-7 rounded-2xl bg-cream/70 border border-violetpop/20 p-5 sm:p-6 flex flex-col justify-center">
+            <h4 class="font-serif text-2xl font-bold text-ink mb-3">2026 Real-World AI Cyber Wake-Up Calls</h4>
+            <ul class="space-y-3 text-sm text-slateink leading-relaxed">
+              <li class="flex gap-2.5">
+                <span class="text-violetpop font-bold">&#9670;</span>
+                <span><strong class="text-ink">CISA Joint Statement (Dec 2, 2026):</strong> Confirmed US frontier AI models have solved complex mathematical problems with direct implications for deployed cryptography.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-fuchsiahot font-bold">&#9670;</span>
+                <span><strong class="text-ink">DOJ Alert System Breach (Dec 2026):</strong> Attackers exploited Microsoft&rsquo;s <code class="font-mono text-xs text-fuchsiahot">NemesIIS</code> flaw using the <code class="font-mono text-xs text-fuchsiahot">Artex</code> AI-agent coordinator across 532 servers in 56 countries (FBI IC3 PSA261205).</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-magenta font-bold">&#9670;</span>
+                <span><strong class="text-ink">80+ US State Portals Hit:</strong> Automated AI hacking disrupted health, payment, &amp; unemployment portals across 17+ states.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-coralpop font-bold">&#9670;</span>
+                <span><strong class="text-ink">Geoffrey Hinton&rsquo;s Warning:</strong> Nobel laureate warned of a 2026&ndash;2027 systemic shock threatening financial systems and critical infrastructure.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PANEL -->
+        <div id="panel-s15" class="briefing-panel hidden space-y-5">
+          <!-- Slide-Styled Scorecard Card -->
+          <div class="rounded-2xl bg-gradient-to-br from-cyan-50/70 via-white to-blush/50 border-2 border-cyanglow/35 p-4 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <span class="text-xs font-mono font-bold text-cyanglow uppercase">Slide 15 &middot; Empirical CROM Evidence</span>
+                <h3 class="font-serif text-2xl font-bold text-ink">100% Operational Gate Scorecard (6/6 PASS)</h3>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-600 text-white self-start sm:self-auto">
+                &#10003; ALL 6 GATES VERIFIED
+              </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-cyanglow/30 bg-white">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-gradient-to-r from-cyan-50 to-blush text-ink border-b border-cyanglow/30">
+                    <th class="py-2.5 px-3 font-bold">Verification Gate</th>
+                    <th class="py-2.5 px-3 font-bold">Engine / Methodology</th>
+                    <th class="py-2.5 px-3 font-bold">Standard / Target</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Empirical Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-fuchsiahot/10 text-slateink">
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">1. Live Ingestion</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">OpenSSL 3 + oqsprovider</td>
+                    <td class="py-2.5 px-3">Hybrid TLS 1.3 (<code class="font-mono text-xs">X25519MLKEM768</code> / <code class="font-mono text-xs">p384_mldsa65</code>)</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">ESTABLISHED</td>
+                  </tr>
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">2. CBOM Discovery</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">cbomkit-theia + enrich_pqc</td>
+                    <td class="py-2.5 px-3">CycloneDX 1.6 / 1.7 CBOM (EO 14412 ready)</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">PASS</td>
+                  </tr>
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">3. Policy Scoring</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">CROM Risk Policy Engine</td>
+                    <td class="py-2.5 px-3">NSA CNSA 2.0 / FIPS 203 &amp; 204 targets</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">PASS (0.5/10.0)</td>
+                  </tr>
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">4. Side-Channel Timing</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">Native ARM64/x86 dudect</td>
+                    <td class="py-2.5 px-3">Welch&rsquo;s t-test (|t| &le; 4.5, 100k cycles)</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">PASS (t=0.2619)</td>
+                  </tr>
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">5. Symbolic Secrecy</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">Tamarin Prover 1.12 + Maude</td>
+                    <td class="py-2.5 px-3">Inductive KEM secrecy vs. Dolev&ndash;Yao</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">PASS (8 steps)</td>
+                  </tr>
+                  <tr class="hover:bg-blush/40">
+                    <td class="py-2.5 px-3 font-bold text-ink">6. Physical Entropy</td>
+                    <td class="py-2.5 px-3 font-mono text-xs">NIST SP 800-90B Engine</td>
+                    <td class="py-2.5 px-3">TRNG min-entropy (H<sub>&infin;</sub> &ge; 7.0 bits/byte)</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">PASS (7.77 bits)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3-Phase Rollout Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-blush/70 border border-fuchsiahot/25 p-4">
+              <span class="text-xs font-mono font-bold text-fuchsiahot">Phase 1</span>
+              <h4 class="font-serif text-xl font-bold text-ink mt-0.5 mb-1">Exposure Audit</h4>
+              <p class="text-xs text-slateink leading-relaxed">Exposure Audit, CycloneDX CBOM, &amp; prioritized hardware upgrade BOM.</p>
+            </div>
+            <div class="rounded-2xl bg-cyan-50/70 border border-cyanglow/30 p-4">
+              <span class="text-xs font-mono font-bold text-cyan-700">Phase 2</span>
+              <h4 class="font-serif text-xl font-bold text-ink mt-0.5 mb-1">Hybrid Rollout</h4>
+              <p class="text-xs text-slateink leading-relaxed">Hybrid PQC TLS/HSM rollout, MTU/Valgrind profiling, &amp; constant-time checks.</p>
+            </div>
+            <div class="rounded-2xl bg-violet-50/70 border border-violetpop/25 p-4">
+              <span class="text-xs font-mono font-bold text-violetpop">Phase 3</span>
+              <h4 class="font-serif text-xl font-bold text-ink mt-0.5 mb-1">Formal Attestation</h4>
+              <p class="text-xs text-slateink leading-relaxed">Tamarin proofs, SP 800-90B TRNG certification, &amp; signed executive audit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    
+    <!-- Bubble 1: Bitcoin ECDSA Quantum Threat, Master's Thesis & 2021 Blockchain Venture -->
+    <section class="mt-8 rounded-3xl border border-pink-200/90 bg-gradient-to-r from-[#fff5fa] via-[#fffafc] to-[#f2fcff] shadow-[0_8px_30px_rgba(225,29,143,0.08)] p-6 sm:p-8 relative overflow-hidden">
+      <!-- Subtle Sparkle Accents -->
+      <span class="pointer-events-none select-none absolute top-4 right-5 text-pink-400 text-sm opacity-80">✦</span>
+      <span class="pointer-events-none select-none absolute bottom-4 right-8 text-cyan-400 text-xs opacity-80">✧</span>
+
+      <!-- Top Pill Badge -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold border border-pink-200 bg-gradient-to-r from-pink-100/80 via-fuchsia-50 to-cyan-100/80 text-pink-700 mb-3">
+        <span>✨</span>
+        <span>Quantum Threat to Digital Assets &middot; ECDSA &amp; Genesis-Level Security</span>
+      </div>
+
+      <!-- Title -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#6b1548] tracking-tight mb-3">
+        Bitcoin &amp; ECDSA Are Now Being Broken — Ahead of the Curve Since 2021
+      </h2>
+
+      <!-- Body Copy -->
+      <div class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+        <p>
+          As quantum computing and cryptanalytic capabilities accelerate,<strong class="text-slate-900"> Bitcoin’s reliance on classical ECDSA</strong> is no longer a distant theoretical risk—it is actively being exposed. As I documented in my
+          <a href="https://scholarworks.sjsu.edu/etd_theses/5074/" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-600 underline decoration-pink-300 underline-offset-4 hover:text-fuchsia-700 transition">
+            Master’s Thesis (San Jos&eacute; State University)
+          </a>,
+          <em>all modern public-key cryptography has quantum solutions—at least in certain algebraic groups</em>—making post-quantum migration an existential requirement for digital custody and financial rails. Especially in light of accelerated AI which thrives on pattern matching and any mathematical and engineering mind would be quick to note how a problem can be transformed into a pattern form...</p>
+        <p>
+          Long before this became a headline crisis, I addressed this exact vulnerability in my <strong class="text-slate-900">2021 Blockchain Venture</strong> as founding cryptographic engineer: architecting a <strong class="text-fuchsia-700">post-quantum secure peer-to-peer blockchain from the very genesis node</strong>, reinforced with true quantum randomness backed by my background in Quantum Algorithms and former certification in <strong class="text-slate-900">Quantum Random Number Generation (qRNG) from the University of Buenos Aires (Argentina)</strong>, recognizing that ideal randomness is physically infeasible and must be rigorously engineered via certified min-entropy and universally composable randomness extraction.
+        </p>
+        
+
+      </div>
+
+      <!-- Bottom Pill Tags -->
+      <div class="mt-5 flex flex-wrap gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-600 text-white shadow-sm">
+          ECDSA Quantum Exposure
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100/80 text-purple-800 border border-purple-200">
+          SJSU Master’s Thesis
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100/80 text-cyan-900 border border-cyan-200">
+          2021 PQC Genesis-Node Blockchain
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100/80 text-rose-800 border border-rose-200">
+          qRNG Certified &middot; University of Buenos Aires (UBA)
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-100/80 text-rose-800 border border-rose-200">
+            IBM Quantum Algorithms, Qiskit, & Jupyter Notebooks
+        </span>
+      </div>
+    </section>
+
+
+    <!-- Bubble 2: Slide 12 — PQC Relevance: AI + Quantum Convergence, Speed, & New Economics -->
+    <section class="mt-8 rounded-3xl border border-pink-200/90 bg-gradient-to-r from-[#fff5fa] via-[#fffafc] to-[#f2fcff] shadow-[0_8px_30px_rgba(225,29,143,0.08)] p-6 sm:p-8 relative overflow-hidden">
+      <!-- Subtle Sparkle Accents -->
+      <span class="pointer-events-none select-none absolute top-4 right-5 text-pink-400 text-sm opacity-80">✦</span>
+      <span class="pointer-events-none select-none absolute bottom-4 right-8 text-cyan-400 text-xs opacity-80">✧</span>
+
+      <!-- Top Pill Badge -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold border border-pink-200 bg-gradient-to-r from-pink-100/80 via-fuchsia-50 to-cyan-100/80 text-pink-700 mb-3">
+        <span>✨</span>
+        <span>PQC Relevance &middot; AI + Quantum Convergence, Speed, &amp; New Economics</span>
+      </div>
+
+      <!-- Title -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#6b1548] tracking-tight mb-5">
+        AI + Quantum Convergence: Why Machine-Speed Cryptography Is Mandatory
+      </h2>
+
+      <!-- Two-Column Slide 12 Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Card: Cryptography IS a Branch of Mathematics -->
+        <div class="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm overflow-hidden shadow-sm">
+          <div class="bg-gradient-to-r from-rose-700 to-pink-600 px-5 py-3">
+            <h3 class="text-white font-bold text-base sm:text-lg tracking-tight">
+              Cryptography IS a Branch of Mathematics
+            </h3>
+          </div>
+          <ul class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-8 marker:text-rose-500">
+            <li>
+              <strong class="text-slate-900">AI Outpacing Mathematical Minds:</strong> Frontier AI is attacking grand open challenges (such as the <strong class="text-slate-900">Riemann Hypothesis</strong> and deep number theory), leaving even the world’s sharpest <strong class="text-slate-900">individual and collective mathematical minds</strong> in the dust &rArr; <strong class="text-rose-700">Cryptography IS based on math; it IS a branch of math.</strong>
+            </li>
+            <li>
+              <strong class="text-slate-900">Dec 2, 2026 &mdash; CISA Joint Statement:</strong> Confirmed US frontier AI models have solved complex mathematical problems with direct implications for deployed cryptography.
+            </li>
+            <li>
+              <strong class="text-slate-900">Manual Engineering Is No Longer Economical:</strong> Writing cryptographic code and RTL hardware designs purely by hand is now <strong class="text-slate-900">economically obsolete</strong>&mdash;AI-accelerated, formally verified co-design is required to match machine-speed threats.
+            </li>
+            <li>
+              <strong class="text-slate-900">Scientific Output:</strong> As of mid-December 2026, OpenAI has published 752 manuscripts in its math repository, while Anthropic has published 7 Claude-authored papers (across 9 total formalized projects) in its formal math repository.
+            </li>
+            <li>
+              <strong class="text-slate-900">AI-Assisted Cryptanalysis &amp; Reconnaissance Statistics:</strong> In 2026, AI-assisted cryptanalysis shifted from catching implementation bugs to finding mathematical weaknesses in cryptographic algorithms themselves, complemented with benchmarking &amp; automated campaigns (e.g., <em>CryptanalysisBench</em> and <em>MechCrypto</em>), including a five-day kernel exploit on Apple’s M5 chip&mdash;prompting Anthropic to ban using Claude for breaking widely used cryptography.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Card: 2026 Real-World AI Cyber Wake-Up Calls -->
+        <div class="rounded-2xl border border-sky-200/90 bg-white/80 backdrop-blur-sm overflow-hidden shadow-sm flex flex-col">
+          <div class="bg-gradient-to-r from-sky-200 via-cyan-100 to-blue-200 px-5 py-3 border-b border-sky-200">
+            <h3 class="text-slate-900 font-bold text-base sm:text-lg tracking-tight">
+              2026 Real-World AI Cyber Wake-Up Calls
+            </h3>
+          </div>
+          <ul class="p-5 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-8 marker:text-sky-600 flex-1">
+            <li>
+              <strong class="text-slate-900">Dec 2026 &mdash; U.S. Department of Justice (DOJ) Alert System Breach:</strong> Attackers exploited Microsoft’s <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">NemesIIS</code> flaw (found via an OpenAI model) using <strong class="text-slate-900">Artex</strong>, a free AI-agent coordinator&mdash;breaching <strong class="text-slate-900">532 servers across 56 countries</strong> (FBI IC3 <code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">PSA261205</code>).
+            </li>
+            <li>
+              <strong class="text-slate-900">Dec 2026 &mdash; 80+ State Portals Hit:</strong> Automated AI hacking disrupted health, payment, &amp; unemployment portals across <strong class="text-slate-900">17+ US states</strong> (Maryland state of emergency, Dec 11, 2026).
+            </li>
+            <li>
+              <strong class="text-slate-900">Dec 2026 &mdash; Geoffrey Hinton’s &ldquo;AI Chernobyl&rdquo;:</strong> Nobel laureate warned of a <strong class="text-slate-900">2026&ndash;2027 systemic shock</strong>&mdash;picturing the <strong class="text-slate-900">financial system going offline or the power grid going dark.</strong>
+            </li>
+          </ul>
+          <div class="px-5 py-3 bg-gradient-to-r from-pink-50/80 to-cyan-50/80 border-t border-pink-100 flex flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-600 text-white">CISA Dec 2026</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-100 text-cyan-900 border border-cyan-200">AI-Accelerated Co-Design</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">Formally Verified PQC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- =======================================================================
+         5. VIBRANT FUCHSIA-TO-INDIGO CTA FOOTER
+         ======================================================================= -->
+    <footer class="rounded-3xl bg-gradient-to-r from-fuchsiahot via-magenta to-indigo-900 text-white p-6 sm:p-8 shadow-xl shadow-fuchsiahot/20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold">Partner With Cryptologia, LLC &#10024;</p>
+          <p class="text-xs sm:text-sm text-pink-100 mt-1">
+            Currently Serving: Post-Quantum Migration, Custom Silicon &amp; Verifiable AI with Advanced R&D
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://cryptologiallc.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-fuchsiahot hover:bg-blush transition-colors shadow-sm"
+          >
+            cryptologiallc.com &rarr;
+          </a>
+          <a
+            href="https://samiracolivamadrigal.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 text-white border border-white/35 hover:bg-white/25 transition-colors"
+          >
+            Personal Site
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       INTERACTIVE TABS & SPARKLING GLITTER PARTICLE CANVAS
+       ========================================================================= -->
+  <script>
+    // 1. Notable Briefings 4-Button Pill Tab Switcher
+    function selectBriefing(key) {
+      try {
+        const panels = {
+          s11: document.getElementById('panel-s11'),
+          s12: document.getElementById('panel-s12'),
+          s15: document.getElementById('panel-s15')
+        };
+        const buttons = document.querySelectorAll('.briefing-btn');
+
+        // Reset button styles
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-blush text-ink border border-fuchsiahot/25 hover:border-fuchsiahot';
+        });
+
+        const activeBtn = document.getElementById('btn-' + key);
+        if (activeBtn) {
+          activeBtn.setAttribute('aria-selected', 'true');
+          activeBtn.className = 'briefing-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-fuchsiahot to-magenta text-white shadow-md shadow-fuchsiahot/25';
+        }
+
+        // Show/hide panels
+        Object.keys(panels).forEach((id) => {
+          if (!panels[id]) return;
+          if (key === 'all' || key === id) {
+            panels[id].classList.remove('hidden');
+          } else {
+            panels[id].classList.add('hidden');
+          }
+        });
+      } catch (err) {
+        console.error('Briefing tab switch error:', err);
+      }
+    }
+
+    // 2. Subtle Animated Sparkling Star / Glitter Particles Canvas
+    (function initGlitter() {
+      const canvas = document.getElementById('glitter-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#ff2aa8', '#e11d8f', '#c026d3', '#06b6d4', '#7c3aed', '#fb7185'];
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(48, Math.max(22, Math.floor(window.innerWidth / 32)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 1.5 + Math.random() * 2.8,
+          speedY: 0.12 + Math.random() * 0.28,
+          speedX: (Math.random() - 0.5) * 0.18,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.015 + Math.random() * 0.025,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+
+      function drawStar(x, y, r, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(x + Math.cos(angle) * r * 2.2, y + Math.sin(angle) * r * 2.2);
+          ctx.lineTo(x + Math.cos(angle + Math.PI / 4) * r * 0.6, y + Math.sin(angle + Math.PI / 4) * r * 0.6);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y -= p.speedY;
+          p.x += p.speedX;
+          p.phase += p.twinkleSpeed;
+
+          if (p.y < -10) p.y = canvas.height + 10;
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          const alpha = 0.18 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
+          drawStar(p.x, p.y, p.size, p.color, alpha);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        resizeCanvas();
+        animate();
+      };
+    })();
+  </script>
+</body>
+</html>
+
