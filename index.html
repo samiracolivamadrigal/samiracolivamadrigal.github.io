@@ -50,117 +50,100 @@
         <meta http-equiv="Content-type" content="text/html; charset=iso-8859-1" />
         <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
         <link rel="icon" href="crypto2021.jpg" />
-        <style>
-            html, body {
-            background-color: #ffffe6;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden; /* Prevents the cloud glow from shifting mobile width */
-       }
-            img{float:left; padding:5px; filter: contrast(100%);}
-            blockquote{
-            max-width:550px;
-            height: 100px;
-            color: #000000;
-            text-align: left;
-            border-left: 10px solid blue;
-            background-color: #ffffff;
-            opacity: 0.7;
-            padding-left: 5px;
-            width:auto;
-            display:table;
-            font-family: "Times New Roman", Times, serif;
-            font-size: 12px;
-        }
-
-.content {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-    url('cherubs.png');
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  border: 3px dotted black;
-  padding: 20px;
-  margin: 0 auto;
-  width: 60%;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-.content blockquote {
-  display: block;            /* Replaces display: table so it can shrink on mobile */
-  width: 100%;
-  max-width: 550px;
-  height: auto;
-  margin: 0 auto 12px auto;  /* Centers cleanly inside the dotted box */
-  padding: 0 0 0 5px;
-  box-sizing: border-box;
-  color: #000000;
-  text-align: left;
-  border-left: 10px solid blue;
-  background-color: rgba(255, 255, 255, 0.72);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 12px;
-}
-        
-.mobile-centered-scroll {
-  width: 100%;
-  height: 5in;
-  margin: 0;
-  padding: 16px;
-  box-sizing: border-box;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  background: transparent;
-  border: none;
-}
-            
-/* Stops the 560px YouTube embed from breaking mobile width */
-.mobile-centered-scroll iframe {
-  width: 100%;
-  max-width: 560px;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  display: block;
-  margin: 0 auto;
-}
-@media (max-width: 768px) {
-  .content {
-    width: 94%;
-    padding: 12px;
+<style>
+  html, body {
+    background-color: #ffffe6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevents the cloud glow from shifting mobile width */
   }
+
+  img {
+    float: left;
+    padding: 5px;
+    filter: contrast(100%);
+  }
+
+  .content {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+      url('cherubs.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 3px dotted black;
+    padding: 20px;
+    margin: 0 auto;
+    width: 60%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
   .content blockquote {
-    max-width: 100%;
-  }
-  .mobile-centered-scroll {
-    height: 68vh;
-    padding: 12px;
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 0 auto 12px auto;
+    padding: 0 0 0 5px;
+    box-sizing: border-box;
+    color: #000000;
+    text-align: left;
+    border-left: 10px solid blue;
+    background-color: rgba(255, 255, 255, 0.72);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12px;
   }
 
-/* Remove default browser left/right margins on any blockquote inside */
-.mobile-centered-scroll blockquote {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-}
-
-/* Widen the dotted box cleanly on mobile */
-@media (max-width: 768px) {
-  .content {
-    width: 92%;
-  }
   .mobile-centered-scroll {
-    height: 68vh;
+    width: 100%;
+    height: 5in;
+    margin: 0;
     padding: 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: transparent;
+    border: none;
   }
-}
 
-        
-        hr {width:70%;align:center;text-align:center;height:2px;background-color:#999999}
-        a:link{color: red;}
-        a:hover{color: #94b8b8;}
-        </style>
+  /* Keeps the 560px YouTube embed inside the box on mobile */
+  .mobile-centered-scroll iframe {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .content {
+      width: 94%;
+      padding: 12px;
+    }
+    .content blockquote {
+      max-width: 100%;
+    }
+    .mobile-centered-scroll {
+      height: 68vh;
+      padding: 12px;
+    }
+  }
+
+  hr {
+    width: 70%;
+    margin: 12px auto;
+    height: 2px;
+    background-color: #999999;
+    border: none;
+  }
+
+  a:link { color: red; }
+  a:hover { color: #94b8b8; }
+</style>
+
     </head>
     <body>
 
@@ -468,12 +451,12 @@
 
                           <br><br>
             <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=971261"/>Levent Alp&ouml;ge -- young scientist at Anthropic who solved the Riemann Hypothesis!!!</a> #5 <br>
-            <a href=https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=788385"/>Dario Gabriele Amodei -- artificial intelligence (AI) entrepreneur and researcher for Anthropic</a> #6 <br>
+            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=788385"/>Dario Gabriele Amodei -- artificial intelligence (AI) entrepreneur and researcher for Anthropic</a> #6 <br>
             <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=1563407&target=283772"/>Geoffrey E. Hinto -- Father of AI </a> #6 <br> <br>  
 
                 
             <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=682677&target=1563407"/>Mesnager</a>,
-            <a href=“https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=361755&target=1563407"/>Tao</a>,
+            <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=361755&target=1563407"/>Tao</a>,
             <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=316495&target=1563407"/>Joux</a>,
             <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=759412&target=1563407"/>Stehl&eacute;</a>, &
  <a href="https://mathscinet.ams.org/mathscinet/freetools/collab-dist?source=716796&target=1563407"/>Nascimento</a> #4 <br>
