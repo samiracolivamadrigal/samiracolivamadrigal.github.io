@@ -325,9 +325,32 @@
             <div class="content" align="center">
             <blockquote>
                 
- <!-- START: 7in x 5in Scrollable Frame -->
-<div style="width: fit-content; max-width: 100%; max-height: 5in; overflow-y: auto; margin: 0 auto; padding: 20px; box-sizing: border-box; border: 1px solid #e5e7eb; border-radius: 12px;">         
-            <img src="samira2025.jpeg" class="w3-square" alt="samira" style="width:100px">  
+ <!-- Scrollable Frame -->
+<style>
+  .mobile-centered-scroll {
+    width: min(7in, 92vw);
+    height: 5in;
+    max-height: 75vh;        /* Prevents the box from being taller than a phone screen */
+    margin: 20px auto;       /* Centers horizontally */
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;      /* Stops wide elements inside from shifting the box */
+    -webkit-overflow-scrolling: touch; /* Smooth iOS scrolling */
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-centered-scroll {
+      width: 92%;
+      height: 68vh;          /* Comfortable scroll height on phones */
+      padding: 16px;
+    }
+  }
+</style>
+<div class="mobile-centered-scroll">               
+        <img src="samira2025.jpeg" class="w3-square" alt="samira" style="width:100px">  
         <!--
             You have found my site! :) I am originally from Mexico with Spanish ancestry. Currently, I reside in California, USA. I am a practicing Roman Catholic and in addition to my spiritual life and related interest, I am a research scientist and engineer specialized in cryptography. My special interests include 
                 all aspects of cryptology such as, cryptographic proofs, design
