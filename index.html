@@ -203,9 +203,96 @@
 </a>
 
 <div align="center">
-<blockquote style="border-right: none; border-right: 4px solid #dc2626; padding: 16px 20px; background-color: #ffffff;">
-  As a sovereign vessel of Jesus, radiating the Light of Christ, may His radiance pour forth in maximum splendor&mdash;leaving nothing behind but Him.
-</blockquote>
+<style>
+  .vessel-quote-box {
+    position: relative;
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 26px 32px;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    /* Translucent frosted-glass background */
+    background: linear-gradient(
+      135deg,
+      rgba(255, 240, 248, 0.62),
+      rgba(255, 255, 255, 0.52),
+      rgba(224, 247, 255, 0.58)
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(236, 72, 153, 0.35);
+    box-shadow: 0 10px 30px rgba(219, 39, 119, 0.14), inset 0 0 24px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Moving glitter layer 1 (fuchsia + cyan sparkles) */
+  .vessel-quote-box::before,
+  .vessel-quote-box::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .vessel-quote-box::before {
+    background-image:
+      radial-gradient(2.5px 2.5px at 15% 25%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+      radial-gradient(2px 2px at 42% 68%, rgba(244, 114, 182, 0.9) 50%, transparent 100%),
+      radial-gradient(2.5px 2.5px at 72% 20%, rgba(34, 211, 238, 0.85) 50%, transparent 100%),
+      radial-gradient(2px 2px at 85% 75%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+      radial-gradient(1.8px 1.8px at 28% 85%, rgba(217, 70, 239, 0.85) 50%, transparent 100%),
+      radial-gradient(2px 2px at 60% 45%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
+    background-size: 160px 160px;
+    animation: glitterDrift 14s linear infinite, glitterTwinkle 3.5s ease-in-out infinite alternate;
+  }
+
+  /* Moving glitter layer 2 (soft golden-pink shimmer sweep) */
+  .vessel-quote-box::after {
+    background-image:
+      radial-gradient(2px 2px at 20% 40%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+      radial-gradient(2.5px 2.5px at 55% 15%, rgba(236, 72, 153, 0.8) 50%, transparent 100%),
+      radial-gradient(2px 2px at 80% 55%, rgba(56, 189, 248, 0.8) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 90%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+    background-size: 120px 120px;
+    animation: glitterDriftReverse 18s linear infinite, glitterTwinkle 4.5s ease-in-out infinite alternate-reverse;
+  }
+
+  .vessel-quote-text {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    font-weight: 700;
+    font-style: italic;
+    color: #6b1548;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+  }
+
+  @keyframes glitterDrift {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(80px, -80px, 0); }
+  }
+
+  @keyframes glitterDriftReverse {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-60px, -90px, 0); }
+  }
+
+  @keyframes glitterTwinkle {
+    0%   { opacity: 0.45; }
+    100% { opacity: 1; }
+  }
+</style>
+
+<div class="vessel-quote-box">
+  <p class="vessel-quote-text">
+    As a sovereign vessel of Jesus, radiating the Light of Christ, may His radiance pour forth in maximum splendor&mdash;leaving nothing behind but Him.
+  </p>
+</div>
+
 
 </div>
 
