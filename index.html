@@ -79,6 +79,44 @@
   width: 60%;
   height: auto;
 }
+
+            .content {
+  width: 60%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border: 3px dotted black;
+}
+
+.mobile-centered-scroll {
+  width: 100% !important;       /* Matches the dotted box exactly */
+  height: 5in;
+  margin: 0 !important;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Remove default browser left/right margins on any blockquote inside */
+.mobile-centered-scroll blockquote {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Widen the dotted box cleanly on mobile */
+@media (max-width: 768px) {
+  .content {
+    width: 92%;
+  }
+  .mobile-centered-scroll {
+    height: 68vh;
+    padding: 16px;
+  }
+}
+
         
         hr {width:70%;align:center;text-align:center;height:2px;background-color:#999999}
         a:link{color: red;}
@@ -351,8 +389,9 @@
     }
   }
 </style>
-<div class="mobile-centered-scroll" style="background: transparent; width: fit-content; max-width: 100%; height: 5in; overflow-y: auto; margin: 0 auto; padding: 20px; box-sizing: border-box; border: 1px solid #e5e7eb; border-radius: 12px;">
-        <img src="samira2025.jpeg" class="w3-square" alt="samira" style="width:100px">  
+<div class="mobile-centered-scroll" style="background: transparent !important; max-width: 100%; height: 5in; overflow-y: auto; margin: 0 auto; padding: 20px; box-sizing: border-box; border: none;">
+
+       <img src="samira2025.jpeg" class="w3-square" alt="samira" style="width:100px">  
         <!--
             You have found my site! :) I am originally from Mexico with Spanish ancestry. Currently, I reside in California, USA. I am a practicing Roman Catholic and in addition to my spiritual life and related interest, I am a research scientist and engineer specialized in cryptography. My special interests include 
                 all aspects of cryptology such as, cryptographic proofs, design
