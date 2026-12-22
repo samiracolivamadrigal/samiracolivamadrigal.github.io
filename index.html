@@ -202,93 +202,117 @@
   </div>
 </a>
 
-<div align="center">
 <style>
-  .vessel-quote-box {
+  .vessel-cloud-quote {
     position: relative;
-    max-width: 680px;
-    margin: 24px auto;
-    padding: 26px 32px;
-    border-radius: 18px;
-    overflow: hidden;
+    max-width: 720px;
+    margin: 36px auto;
+    padding: 54px 44px;
     text-align: center;
-    /* Translucent frosted-glass background */
-    background: linear-gradient(
-      135deg,
-      rgba(255, 240, 248, 0.62),
-      rgba(255, 255, 255, 0.52),
-      rgba(224, 247, 255, 0.58)
-    );
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1.5px solid rgba(236, 72, 153, 0.35);
-    box-shadow: 0 10px 30px rgba(219, 39, 119, 0.14), inset 0 0 24px rgba(255, 255, 255, 0.55);
+    isolation: isolate;
+    background: transparent;
+    border: none;
   }
 
-  /* Moving glitter layer 1 (fuchsia + cyan sparkles) */
-  .vessel-quote-box::before,
-  .vessel-quote-box::after {
+  /* Soft, frameless layered cloud puffs */
+  .vessel-cloud-glow {
+    position: absolute;
+    inset: -24px -32px;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 56% 52% at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 240, 248, 0.68) 45%, transparent 74%),
+      radial-gradient(ellipse 38% 46% at 24% 48%, rgba(255, 228, 244, 0.72) 0%, rgba(255, 245, 250, 0.35) 55%, transparent 78%),
+      radial-gradient(ellipse 40% 48% at 76% 52%, rgba(224, 247, 255, 0.7) 0%, rgba(240, 251, 255, 0.35) 55%, transparent 78%),
+      radial-gradient(ellipse 44% 38% at 48% 26%, rgba(255, 255, 255, 0.85) 0%, transparent 72%),
+      radial-gradient(ellipse 46% 36% at 54% 76%, rgba(253, 232, 246, 0.65) 0%, transparent 74%);
+    filter: blur(14px);
+    animation: cloudBreathe 9s ease-in-out infinite alternate;
+  }
+
+  /* Organically masked glitter container (no hard rectangular edges) */
+  .vessel-cloud-glitter {
+    position: absolute;
+    inset: -12px -18px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 45%, transparent 98%);
+    mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 45%, transparent 98%);
+  }
+
+  .vessel-cloud-glitter::before,
+  .vessel-cloud-glitter::after {
     content: "";
     position: absolute;
     inset: -50%;
     pointer-events: none;
-    z-index: 0;
   }
 
-  .vessel-quote-box::before {
+  /* Moving glitter layer 1 (white + fuchsia + cyan sparkles) */
+  .vessel-cloud-glitter::before {
     background-image:
       radial-gradient(2.5px 2.5px at 15% 25%, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
-      radial-gradient(2px 2px at 42% 68%, rgba(244, 114, 182, 0.9) 50%, transparent 100%),
-      radial-gradient(2.5px 2.5px at 72% 20%, rgba(34, 211, 238, 0.85) 50%, transparent 100%),
-      radial-gradient(2px 2px at 85% 75%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
-      radial-gradient(1.8px 1.8px at 28% 85%, rgba(217, 70, 239, 0.85) 50%, transparent 100%),
+      radial-gradient(2px 2px at 42% 68%, rgba(244, 114, 182, 0.92) 50%, transparent 100%),
+      radial-gradient(2.5px 2.5px at 72% 20%, rgba(34, 211, 238, 0.88) 50%, transparent 100%),
+      radial-gradient(2px 2px at 85% 75%, rgba(255, 255, 255, 0.92) 50%, transparent 100%),
+      radial-gradient(1.8px 1.8px at 28% 85%, rgba(217, 70, 239, 0.88) 50%, transparent 100%),
       radial-gradient(2px 2px at 60% 45%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
     background-size: 160px 160px;
-    animation: glitterDrift 14s linear infinite, glitterTwinkle 3.5s ease-in-out infinite alternate;
+    animation: cloudGlitterDrift 14s linear infinite, cloudGlitterTwinkle 3.5s ease-in-out infinite alternate;
   }
 
-  /* Moving glitter layer 2 (soft golden-pink shimmer sweep) */
-  .vessel-quote-box::after {
+  /* Moving glitter layer 2 (soft pink + sky shimmer sweep) */
+  .vessel-cloud-glitter::after {
     background-image:
-      radial-gradient(2px 2px at 20% 40%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
-      radial-gradient(2.5px 2.5px at 55% 15%, rgba(236, 72, 153, 0.8) 50%, transparent 100%),
-      radial-gradient(2px 2px at 80% 55%, rgba(56, 189, 248, 0.8) 50%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 35% 90%, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+      radial-gradient(2px 2px at 20% 40%, rgba(255, 255, 255, 0.92) 50%, transparent 100%),
+      radial-gradient(2.5px 2.5px at 55% 15%, rgba(236, 72, 153, 0.82) 50%, transparent 100%),
+      radial-gradient(2px 2px at 80% 55%, rgba(56, 189, 248, 0.82) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 35% 90%, rgba(255, 255, 255, 0.88) 50%, transparent 100%);
     background-size: 120px 120px;
-    animation: glitterDriftReverse 18s linear infinite, glitterTwinkle 4.5s ease-in-out infinite alternate-reverse;
+    animation: cloudGlitterDriftReverse 18s linear infinite, cloudGlitterTwinkle 4.5s ease-in-out infinite alternate-reverse;
   }
 
-  .vessel-quote-text {
+  .vessel-cloud-text {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.15rem;
-    line-height: 1.65;
+    font-size: 1.2rem;
+    line-height: 1.7;
     font-weight: 700;
     font-style: italic;
     color: #6b1548;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    text-shadow:
+      0 0 12px rgba(255, 255, 255, 0.95),
+      0 0 24px rgba(255, 240, 248, 0.85);
   }
 
-  @keyframes glitterDrift {
+  @keyframes cloudBreathe {
+    0%   { transform: scale(0.98) translateY(0px); opacity: 0.9; }
+    100% { transform: scale(1.03) translateY(-4px); opacity: 1; }
+  }
+
+  @keyframes cloudGlitterDrift {
     0%   { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(80px, -80px, 0); }
   }
 
-  @keyframes glitterDriftReverse {
+  @keyframes cloudGlitterDriftReverse {
     0%   { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(-60px, -90px, 0); }
   }
 
-  @keyframes glitterTwinkle {
+  @keyframes cloudGlitterTwinkle {
     0%   { opacity: 0.45; }
     100% { opacity: 1; }
   }
 </style>
 
-<div class="vessel-quote-box">
-  <p class="vessel-quote-text">
+<div class="vessel-cloud-quote">
+  <div class="vessel-cloud-glow" aria-hidden="true"></div>
+  <div class="vessel-cloud-glitter" aria-hidden="true"></div>
+  <p class="vessel-cloud-text">
     As a sovereign vessel of Jesus, radiating the Light of Christ, may His radiance pour forth in maximum splendor&mdash;leaving nothing behind but Him.
   </p>
 </div>
